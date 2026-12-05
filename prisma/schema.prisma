@@ -1,0 +1,56 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
+
+model Room {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
+
+  @@map("rooms")
+}
+
+model Equipment {
+  id           Int    @id @default(autoincrement())
+  name         String
+  serialNumber String @unique @map("serial_number")
+  status       String @default("available")
+
+  @@map("equipment")
+}
+
+model Loan {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  equipmentId Int       @map("equipment_id")
+  loanDate    DateTime  @default(now()) @map("loan_date")
+  returnDate  DateTime? @map("return_date")
+  status      String    @default("active")
+
+  @@map("loans")
+}
+
+model Incident {
+  id          Int      @id @default(autoincrement())
+  equipmentId Int      @map("equipment_id")
+  userId      Int      @map("user_id")
+  description String
+  date        DateTime @default(now())
+
+  @@map("incidents")
+}
